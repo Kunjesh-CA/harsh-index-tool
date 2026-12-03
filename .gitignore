@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+app/dist/
+
+# Old builds kept locally only: never publish
+*.bak.html
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

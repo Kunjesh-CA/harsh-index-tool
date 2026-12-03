@@ -1,0 +1,28 @@
+{
+  "name": "harsh-index-tool",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "publish": "npm run build && node -e \"require('fs').copyFileSync('dist/index.html','../docs/index.html')\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/papaparse": "^5.5.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "chartjs-plugin-zoom": "^2.0.1",
+    "papaparse": "^5.4.1",
+    "xlsx-js-style": "^1.2.0"
+  }
+}
