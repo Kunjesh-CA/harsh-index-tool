@@ -259,12 +259,18 @@ export function updateRangeAvailability(){
   const fromEl=document.getElementById('range-from'), toEl=document.getElementById('range-to');
   fromEl.min=isoDate(first); fromEl.max=isoDate(last);
   toEl.min=isoDate(first); toEl.max=isoDate(last);
-  // Until the user types a date, From/To follow the available range as the selection changes;
-  // after that their dates are kept, only pulled back inside the available range.
+  // Until the user types a date, From/To follow the default window (DEFAULT_RANGE_FROM/TO),
+  // trimmed to the data the current selection actually has; after that the user's dates are
+  // kept, only pulled back inside the available range.
+  const defFrom = Math.min(Math.max(first, Date.parse(DEFAULT_RANGE_FROM)), last);
+  const defTo = Math.max(Math.min(last, Date.parse(DEFAULT_RANGE_TO)), defFrom);
   const outside = (v)=>!v || Date.parse(v)<first || Date.parse(v)>last;
-  if(!rangeUserEdited || outside(fromEl.value)) fromEl.value=isoDate(first);
-  if(!rangeUserEdited || outside(toEl.value)) toEl.value=isoDate(last);
+  if(!rangeUserEdited || outside(fromEl.value)) fromEl.value=isoDate(defFrom);
+  if(!rangeUserEdited || outside(toEl.value)) toEl.value=isoDate(defTo);
 }
+/** Default analysis window. Dates outside the embedded data are trimmed to what exists. */
+export const DEFAULT_RANGE_FROM = '1999-06-30';
+export const DEFAULT_RANGE_TO = '2026-11-25';
 // True once the user has typed a From/To date (see updateRangeAvailability).
 let rangeUserEdited = false;
 

@@ -1,5 +1,5 @@
 // Entry point: loads the embedded data, applies the default setup (the 4 series
-// plus an equal-weight combo, 10/5/3/1-year periods, full common date range,
+// plus an equal-weight combo, 10/5/3/1-year periods, the default date window trimmed to the data,
 // Nifty 50 TRI as comparator) and opens straight on the Summary tab.
 import './style.css'
 import { Chart, registerables } from 'chart.js'
@@ -17,6 +17,7 @@ import { initTheme, toggleTheme, getTheme, setThemeChangeHandler } from './ui/sh
 import { downloadAllData, downloadNavDump } from './ui/shared/export-data'
 import { initRotateHint } from './ui/shared/rotate-hint'
 import { scheduleReviewPopup } from './ui/shared/review-popup'
+import { initHeaderShare } from './ui/shared/header-share'
 
 Chart.register(...registerables, zoomPlugin)
 
@@ -84,5 +85,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   switchTab('summary');
 
   initRotateHint();
+  initHeaderShare();
   scheduleReviewPopup();
 });

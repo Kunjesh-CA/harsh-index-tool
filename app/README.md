@@ -30,5 +30,7 @@ The live site is served by GitHub Pages from the repository's `docs/` folder.
 
 - **Source Info text:** `src/content/source-info.ts`. Lines marked `[VERIFY]` still need checking.
 - **Review pop-up:** `src/ui/shared/review-popup.ts`. You can change the delay, the share text and the storage key.
+- **Header share icons** (X, LinkedIn, Instagram, WhatsApp): the markup is in `index.html` and the behaviour is in `src/ui/shared/header-share.ts`. They use the same share text as the pop-up.
+- **Default date range** (30 Jun 1999 to 25 Nov 2026): `DEFAULT_RANGE_FROM` / `DEFAULT_RANGE_TO` in `src/ui/setup/setup-wizard.ts`. Dates outside the embedded data are trimmed to what the selected series actually have.
 - **Default setup:** `src/main.ts` (`applyDefaultSetup`). It sets the combo name and weights, and the periods.
 - **Mobile layout:** the end of `src/style.css`.

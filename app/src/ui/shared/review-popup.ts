@@ -7,8 +7,13 @@ const DELAY_MS = 30_000
 /** Set once the visitor has seen the pop-up, so it is not shown again in this browser. */
 const STORAGE_KEY = 'hr-review-prompted'
 /** Text pre-filled in the post (the page's address is added automatically). */
-const SHARE_TEXT =
+export const SHARE_TEXT =
   'I have been exploring Harsh Roongta\'s Index Research Tool: rolling returns, drawdowns and risk for Nifty 50, Nasdaq 100, Gold and a liquid fund. Worth a look:'
+
+/** The page's own address, without any #hash or ?query the visitor may have. */
+export function pageUrl(): string {
+  return location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href
+}
 
 function alreadyPrompted(): boolean {
   try { return localStorage.getItem(STORAGE_KEY) === '1' } catch { return false }
@@ -30,8 +35,7 @@ function shareLinks(url: string): { label: string, cls: string, href: string }[]
 
 export function showReviewPopup(): void {
   if (document.getElementById('review-modal')) return
-  // Share the page itself, without any #hash or ?query the visitor may have.
-  const url = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href
+  const url = pageUrl()
   const overlay = document.createElement('div')
   overlay.id = 'review-modal'
   overlay.className = 'modal-overlay review-overlay'
