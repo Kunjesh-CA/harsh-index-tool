@@ -30,15 +30,16 @@ export const SOURCE_INFO: SourceInfoEntry[] = [
     notes: [
       'Tracks the 50 largest and most liquid companies listed on the National Stock Exchange of India.',
       'Total Return variant: dividends paid by constituents are treated as reinvested in the index.',
+      'This series starts latest (30 June 1999), so the default analysis date range begins there.',
     ],
   },
   {
-    name: 'Nasdaq 100 TRI',
-    provider: 'Nasdaq, Inc. (index XNDX) [VERIFY]',
+    name: 'S&P 500 TRI',
+    provider: 'S&P Dow Jones Indices (S&P 500 Total Return) [VERIFY]',
     type: 'Total Return Index (price + dividends reinvested)',
     currency: 'INR (converted from USD) [VERIFY]',
     notes: [
-      'Tracks the 100 largest non-financial companies listed on the Nasdaq stock exchange.',
+      'Tracks 500 of the largest companies listed in the United States.',
       'Converted from US Dollars into Indian Rupees using the daily USD/INR reference rate, so returns include currency movement. [VERIFY]',
       'US market holidays differ from Indian ones; on days with no US value the previous value is carried forward.',
     ],
@@ -50,7 +51,6 @@ export const SOURCE_INFO: SourceInfoEntry[] = [
     currency: 'INR',
     notes: [
       'Daily price of gold in India in Rupees. No income or storage cost is included.',
-      'This is the longest series in the tool; its history before the other series begin is used only when Gold is analysed on its own.',
     ],
   },
   {
@@ -61,7 +61,7 @@ export const SOURCE_INFO: SourceInfoEntry[] = [
     notes: [
       'Represents a typical liquid/cash-like investment.',
       'Where actual fund NAV history is not available, the series is extended back using an ICRA liquid/money-market index. [VERIFY]',
-      'This series starts latest (August 2001), so the default analysis date range begins there.',
+      'This is the longest series in the tool (from 1979); history before the other series begin is used only when it is analysed on its own.',
     ],
   },
 ]

@@ -1,7 +1,7 @@
 # Index Research Tool (Harsh Roongta edition)
 
 Vite + TypeScript app that builds to one self-contained `dist/index.html`. The data
-(Nifty 50 TRI, Nasdaq 100 TRI, Gold, HDFC Liquid Fund) is embedded in the page, so
+(Nifty 50 TRI, S&P 500 TRI, Gold, HDFC Liquid Fund) is embedded in the page, so
 there are no uploads and no server calls. The only external requests are Google Fonts.
 
 ## Commands (run in this `app/` folder)
@@ -19,9 +19,10 @@ On Windows, run `npm test` from a path that starts with a capital `D:`. A lowerc
 
 The live site is served by GitHub Pages from the repository's `docs/` folder.
 
-1. Refresh the data, if needed: `python scripts/build_data.py`. By default it reads
-   `Factor based indices/Index Source Data file/Source Data/indices source data.csv`.
-   You can also pass a different CSV path.
+1. Refresh the data, if needed: replace `data/NAV_File_Article.csv` with the new file.
+   Keep the same column names: `Date`, `HDFC Liquid Index + ICRA`, `Gold`, `Nifty 50 TRI`
+   and `S&P 500 TRI`. Then run `python scripts/build_data.py`. Any other columns are
+   ignored, because the tool computes its own combo.
 2. `npm run publish`: builds the tool and copies it to `../docs/index.html`.
 3. From the repository root: `git add docs && git commit -m "Data update" && git push`.
    The site updates about a minute later.

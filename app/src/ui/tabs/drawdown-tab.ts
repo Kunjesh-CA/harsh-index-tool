@@ -55,7 +55,7 @@ export function renderDrawdownTab(){
   comp1Sel.innerHTML = `<option value="">— none —</option>` + allOptsHtml;
   comp2Sel.innerHTML = `<option value="">— none —</option>` + allOptsHtml;
   comp1Sel.value = pickDefaultComparator('Nifty 50 TRI', null) || '';
-  comp2Sel.value = pickDefaultComparator('Nasdaq 100 TRI', comp1Sel.value) || '';
+  comp2Sel.value = pickDefaultComparator('S&P 500 TRI', comp1Sel.value) || '';
   comp1Sel.onchange = renderDrawdownChart;
   comp2Sel.onchange = renderDrawdownChart;
   drawDrawdownSelection();

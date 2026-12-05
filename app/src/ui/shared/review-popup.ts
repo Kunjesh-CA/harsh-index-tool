@@ -8,7 +8,7 @@ const DELAY_MS = 30_000
 const STORAGE_KEY = 'hr-review-prompted'
 /** Text pre-filled in the post (the page's address is added automatically). */
 export const SHARE_TEXT =
-  'I have been exploring Harsh Roongta\'s Index Research Tool: rolling returns, drawdowns and risk for Nifty 50, Nasdaq 100, Gold and a liquid fund. Worth a look:'
+  'I have been exploring Harsh Roongta\'s Index Research Tool: rolling returns, drawdowns and risk for Nifty 50, S&P 500, Gold and a liquid fund. Worth a look:'
 
 /** The page's own address, without any #hash or ?query the visitor may have. */
 export function pageUrl(): string {

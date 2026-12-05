@@ -3,11 +3,15 @@
 Usage (from the app/ folder):
     python scripts/build_data.py [path/to/indices source data.csv]
 
-Reads the master CSV (default: the research team's source data file), keeps only the
-series in SERIES, renames them to their public display names, and writes rows as
+Reads the NAV CSV (default: data/NAV_File_Article.csv), keeps only the series in
+SERIES, renames them to their public display names, and writes rows as
 `YYYYMMDD,v1,v2,...` (blank where a series has no value that day). Rows where
-none of the series has a value are dropped. Re-run this whenever the source data
-is refreshed, then `npm run build`.
+none of the series has a value are dropped. Values may use Indian-style thousands
+separators ("1,26,025.00"); these are stripped. Any other columns in the file (such
+as a pre-computed combo) are ignored: the tool builds its combo itself.
+
+To refresh the data: replace data/NAV_File_Article.csv with the new file (same
+column names), run this script, then `npm run publish`.
 """
 import csv
 import re
@@ -16,16 +20,23 @@ from datetime import datetime
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = (APP_DIR / '..' / '..' / 'Factor based indices' / 'Index Source Data file'
-                  / 'Source Data' / 'indices source data.csv').resolve()
+DEFAULT_SOURCE = APP_DIR / 'data' / 'NAV_File_Article.csv'
 
-# source column name -> name shown in the tool
+# source column name -> name shown in the tool (this order is the order in the tool)
 SERIES = {
     'Nifty 50 TRI': 'Nifty 50 TRI',
-    'Nasdaq 100 TRI': 'Nasdaq 100 TRI',
+    'S&P 500 TRI': 'S&P 500 TRI',
     'Gold': 'Gold',
     'HDFC Liquid Index + ICRA': 'HDFC Liquid Fund',
 }
+
+
+def read_text(path: Path) -> str:
+    raw = path.read_bytes()
+    try:
+        return raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return raw.decode('cp1252')  # Excel-saved CSVs
 
 
 def parse_date(s: str) -> str:
@@ -40,26 +51,25 @@ def parse_date(s: str) -> str:
 
 def main() -> None:
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SOURCE
-    with open(source, encoding='utf-8-sig', newline='') as f:
-        reader = csv.reader(f)
-        header = next(reader)
-        missing = [c for c in SERIES if c not in header]
-        if missing:
-            sys.exit(f'Missing columns in {source}: {missing}')
-        date_i = 0
-        idx = [header.index(c) for c in SERIES]
-        rows = []
-        for row in reader:
-            if not row or not row[date_i].strip():
-                continue
-            vals = []
-            for i in idx:
-                v = row[i].strip() if i < len(row) else ''
-                if v:
-                    float(v)  # fail loudly on junk
-                vals.append(v)
-            if any(vals):
-                rows.append((parse_date(row[date_i]), vals))
+    reader = csv.reader(read_text(source).splitlines())
+    header = [h.strip() for h in next(reader)]
+    missing = [c for c in SERIES if c not in header]
+    if missing:
+        sys.exit(f'Missing columns in {source}: {missing}')
+    date_i = 0
+    idx = [header.index(c) for c in SERIES]
+    rows = []
+    for row in reader:
+        if not row or not row[date_i].strip():
+            continue
+        vals = []
+        for i in idx:
+            v = row[i].strip().replace(',', '') if i < len(row) else ''
+            if v:
+                float(v)  # fail loudly on junk
+            vals.append(v)
+        if any(vals):
+            rows.append((parse_date(row[date_i]), vals))
 
     rows.sort(key=lambda r: r[0])
     lines = ['Date,' + ','.join(SERIES.values())]
