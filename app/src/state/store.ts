@@ -41,7 +41,7 @@ export const state: AppState = {
   periods: {},
   rangeFromIdx: null, rangeToIdx: null,
   compIndex: null, negIndex: null,
-  fdRate: 7, expRate: 12, fdIndexName: '', fdSourceLabel: 'entered manually',
+  fdRate: 7, expRate: 10, fdIndexName: '', fdSourceLabel: 'entered manually',
   investmentAmount: 100000,
   results: null,
 }
