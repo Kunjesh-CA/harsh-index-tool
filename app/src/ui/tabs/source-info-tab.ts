@@ -1,21 +1,28 @@
-// Source Info tab: one card per embedded series (text from content/source-info.ts),
-// with the data's actual first/last dates read from the loaded series.
-import { DB, INDEX_NAMES, colorOf } from '../../state/store'
+// Source Info tab: one line per series plus the data period, from content/source-info.ts.
+import { colorOf } from '../../state/store'
 import { escapeHtml } from '../../engine/format'
-import { fmtDateShort } from '../../engine/dates'
-import { seriesValidBounds } from '../../engine/series'
-import { SOURCE_INFO, SOURCE_INFO_INTRO, COMBO_NOTE, SOURCE_DISCLAIMER } from '../../content/source-info'
-
-function dataRange(name: string): string {
-  if (!INDEX_NAMES.includes(name)) return 'Not in the embedded data'
-  const b = seriesValidBounds(name)
-  if (b.first < 0) return 'No data'
-  return `${fmtDateShort(DB.dates[b.first])} to ${fmtDateShort(DB.dates[b.last])}`
-}
+import { SOURCE_LINES, SOURCE_PERIOD } from '../../content/source-info'
 
 export function renderSourceInfoTab(): void {
   const el = document.getElementById('tab-sourceinfo')
   if (!el) return
+  const items = SOURCE_LINES.map(s => {
+    const link = s.url
+      ? ` (<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.url)}</a>)`
+      : ''
+    return `<li><span style="color:${colorOf[s.name] || 'var(--accent)'}">●</span> <strong>${escapeHtml(s.name)}:</strong> ${escapeHtml(s.text)}${link}${s.after ? escapeHtml(s.after) : ''}</li>`
+  }).join('')
+  el.innerHTML = `
+    <div class="card">
+      <h3>Source information</h3>
+      <ul class="source-lines">${items}</ul>
+      <p class="source-period">${escapeHtml(SOURCE_PERIOD)}</p>
+    </div>`
+
+  /* PREVIOUS VERSION (not shown): per-series cards with source/type/currency/date range,
+     an intro card, a combination card and a disclaimer line. The matching text is
+     commented out in content/source-info.ts.
+
   const cards = SOURCE_INFO.map(s => `
     <div class="card source-card">
       <h3><span style="color:${colorOf[s.name] || 'var(--accent)'}">●</span> ${escapeHtml(s.name)}</h3>
@@ -38,4 +45,12 @@ export function renderSourceInfoTab(): void {
       <div class="sub" style="margin-bottom:0;">${escapeHtml(COMBO_NOTE)}</div>
     </div>
     <p class="range-note" style="margin:0 4px 20px;">${escapeHtml(SOURCE_DISCLAIMER)}</p>`
+
+  function dataRange(name: string): string {
+    if (!INDEX_NAMES.includes(name)) return 'Not in the embedded data'
+    const b = seriesValidBounds(name)
+    if (b.first < 0) return 'No data'
+    return `${fmtDateShort(DB.dates[b.first])} to ${fmtDateShort(DB.dates[b.last])}`
+  }
+  */
 }
